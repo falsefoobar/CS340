@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Learning Hub</title>
+    <style>
+        /* Modern Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Dashboard Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f4f7f6;
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* GUI Elements: Buttons & Menus */
+        .dropdown-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            background-color: #fff;
+            font-size: 1srem;
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: #2a5298;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #1e3c72;
+        }
+
+        /* OS Platforms Grid (Specific to Requirement 3) */
+        .os-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .os-btn {
+            padding: 10px;
+            text-align: center;
+            background: #f8f9fa;
+            border: 1px solid #dae0e5;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #495057;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .os-btn:hover {
+            background-color: #e2e6ea;
+            color: #212529;
+            border-color: #adb5bd;
+        }
+
+        /* Quick Feedback Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Operating Systems Gateway</h1>
+            <p>Your standalone dashboard for OS architecture concepts and official platforms.</p>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <section class="card">
+                <h2>[2] OS Core Principles</h2>
+                <p>Select a fundamental operating system topic below to open its dedicated educational resource.</p>
+                
+                <div class="dropdown-container">
+                    <select id="principlesDropdown">
+                        <option value="" disabled selected>Choose a principle...</option>
+                        <option value="https://www.geeksforgeeks.org/introduction-of-process-management/">Process Management & Scheduling</option>
+                        <option value="https://www.geeksforgeeks.org/memory-management-in-operating-system/">Memory Management & Virtual Memory</option>
+                        <option value="https://www.tutorialspoint.com/operating_system/os_file_system.htm">File System Architecture</option>
+                        <option value="https://www.geeksforgeeks.org/operating-system-i-o-hardware/">I/O Device Management</option>
+                        <option value="https://www.tutorialspoint.com/operating_system/os_process_synchronization.htm">Concurrency & Synchronization</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="navigateToArticle()">Launch Article</button>
+            </section>
+
+            <section class="card">
+                <h2>[3] OS Official Platforms</h2>
+                <p>Direct GUI access to the official homepages of major modern operating systems.</p>
+                
+                <div class="os-links-grid">
+                    <a href="https://www.microsoft.com/windows" target="_blank" class="os-btn">Windows</a>
+                    <a href="https://www.apple.com/macos/" target="_blank" class="os-btn">macOS</a>
+                    <a href="https://www.kernel.org" target="_blank" class="os-btn">Linux Kernel</a>
+                    <a href="https://ubuntu.com" target="_blank" class="os-btn">Ubuntu</a>
+                    <a href="https://www.freebsd.org" target="_blank" class="os-btn">FreeBSD</a>
+                    <a href="https://www.android.com" target="_blank" class="os-btn">Android</a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="toast">Please select an article topic first!</div>
+
+    <script>
+        // JavaScript logic to handle the Section 2 GUI interaction
+        function navigateToArticle() {
+            const dropdown = document.getElementById('principlesDropdown');
+            const selectedUrl = dropdown.value;
+
+            if (selectedUrl) {
+                // Opens the link in a new tab securely
+                window.open(selectedUrl, '_blank');
+            } else {
+                // Simple feedback if button is clicked without a selection
+                const toast = document.getElementById('toast');
+                toast.className = "show";
+                setTimeout(function() { 
+                    toast.className = toast.className.replace("show", ""); 
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
